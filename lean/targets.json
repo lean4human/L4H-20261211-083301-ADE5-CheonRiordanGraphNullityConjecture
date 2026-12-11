@@ -24,6 +24,30 @@
           "value": "解决此猜想将确定奇异 io-可分解贝尔型 Riordan 图的零特征向量是否全部支撑在偶标号顶点上，等价地，确定图的零度是否恰好等于奇标号到偶标号邻接块的零度。"
         }
       },
+      "review": {
+        "boundary_cases": "The theorem scope includes order two and excludes the isolated one-vertex case. Coefficient degree zero and the last odd source index are included where applicable.",
+        "correspondence": {
+          "conclusion": "Every nonzero real kernel vector vanishes at every odd original label. This is the positive proposition that the source asks contributors to prove or disprove.",
+          "correspondence": "Lean uses zero-based vertex indices. Shifting each by one yields the source coefficient rule and identifies the even Lean indices with the odd source vertices. The odd component predicate is the form linked to nullity by Theorem 7.8.",
+          "definitions": "Definition 2.2 and Equation 2 define binary adjacency. Section 2.2 fixes the Bell pair. Definition 2.9 and Lemma 2.11 specify io-decomposability.",
+          "hypotheses": "Lean ranges over orders at least two and integer formal series with odd constant term and the io parity recursion, and assumes real adjacency determinant zero.",
+          "reviewer": "site-review-05AEvEq6oTn7MJIBo6a973-0QxI-dM624EvOZ5WljMg",
+          "scope": "Conjecture 7.7 relies on the setting of the neighboring lemma and Conjecture 7.9 explicitly imports Theorem 7.5. The review follows this common order restriction.",
+          "source_statement": "Conjectures 7.7 and 7.9, printed and PDF pages 28 and 29 of arXiv version one, state the same question in the graph class of Theorem 7.5."
+        },
+        "dependencies": "Mathlib supplies formal integer power series, matrices and real scalars. The comparison of formulations uses the source Theorem 7.8 and does not import an upstream proof.",
+        "domains": "Orders and coefficient indices are natural numbers, series coefficients are integers, and adjacency entries and eigenvector coordinates are real.",
+        "evidence": {
+          "audit_sha256": "5c293ce2ed613dcb760718bb3c1a14d56b421541bafb5a7c4cd56fe28a370127",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e299666b1fe830ec00c0edddfbae81f39c792ddb9d4a904c8e95bb462cb201c1"
+        },
+        "nonvacuity": "In the order-six Catalan adjacency printed on page four, columns four and six coincide. Their coordinate-vector difference is a nonzero real kernel vector.",
+        "preparer": "site-publication-1c63bbf991e73b093872cd7cf8c22e23646e5a50",
+        "reviewer": "site-review-05AEvEq6oTn7MJIBo6a973-0QxI-dM624EvOZ5WljMg",
+        "source_sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b",
+        "target_digest": "0ff5b5daad7eb2127a7c32ccf10d5d88db42287ee733bebf5176bc1a419a98d1"
+      },
       "source": {
         "authors": [
           "Gi-Sang Cheon",
@@ -37,7 +61,7 @@
         "revision": "1c63bbf991e73b093872cd7cf8c22e23646e5a50",
         "sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ff5b5daad7eb2127a7c32ccf10d5d88db42287ee733bebf5176bc1a419a98d1"
     }
   }
