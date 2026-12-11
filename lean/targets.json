@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083301-ADE5-CheonRiordanGraphNullityConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ and let $G_n(g,zg)$ be a singular io-decomposable Riordan graph of Bell type, in the setting of Theorem Seven dot Five. Write $A_n$ for its adjacency matrix. Prove or disprove the following conjecture: every nonzero real zero eigenvector $x=(x_1,\\ldots,x_n)^T$ satisfies\n$$A_n x=0\\ \\Longrightarrow\\ x_{2r-1}=0\\quad\\text{for all }1\\le r\\le\\lceil n/2\\rceil.$$\n\nThe authors give an equivalent formulation in Conjecture Seven dot Nine. With $B$ the odd-to-even adjacency block defined below, this formulation is\n$$\\eta(G_n)=\\eta(B).$$\nHere $\\eta$ denotes nullity.",
+          "title": "Odd components of zero eigenvectors in io-decomposable Bell-type Riordan graphs",
+          "value": "A resolution would determine whether every zero eigenvector of a singular io-decomposable Bell-type Riordan graph is supported on even-labelled vertices. Equivalently, it would settle whether the nullity of the graph is exactly the nullity of its odd-to-even adjacency block."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$，$G_n(g,zg)$ 为定理七点五所讨论的奇异、io-可分解的贝尔型 Riordan 图，$A_n$ 为其邻接矩阵。证明或否证如下猜想：任意非零实零特征向量 $x=(x_1,\\ldots,x_n)^T$ 均满足\n$$A_n x=0\\ \\Longrightarrow\\ x_{2r-1}=0\\quad(1\\le r\\le\\lceil n/2\\rceil).$$\n\n原作者在猜想七点九给出了等价表述。记下文定义的奇标号到偶标号的邻接块为 $B$，则该表述为\n$$\\eta(G_n)=\\eta(B).$$\n这里 $\\eta$ 表示零度。",
+          "title": "io-可分解贝尔型 Riordan 图零特征向量的奇标号分量猜想",
+          "value": "解决此猜想将确定奇异 io-可分解贝尔型 Riordan 图的零特征向量是否全部支撑在偶标号顶点上，等价地，确定图的零度是否恰好等于奇标号到偶标号邻接块的零度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gi-Sang Cheon",
+          "Ji-Hwan Jung",
+          "Sergey Kitaev",
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "Section Seven, Conjectures Seven dot Seven and Seven dot Nine, printed pages twenty-eight and twenty-nine, with equivalence in Theorem Seven dot Eight and the setting of Theorem Seven dot Five.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the zero eigenvector conjecture in the first arXiv version of their paper in January 2018. They proved the equivalence with the nullity of the odd-to-even adjacency block and stated the equivalent conjecture immediately afterward.",
+        "revision": "1c63bbf991e73b093872cd7cf8c22e23646e5a50",
+        "sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b"
+      },
+      "state": "preparing",
+      "target_digest": "0ff5b5daad7eb2127a7c32ccf10d5d88db42287ee733bebf5176bc1a419a98d1"
+    }
+  }
 }
