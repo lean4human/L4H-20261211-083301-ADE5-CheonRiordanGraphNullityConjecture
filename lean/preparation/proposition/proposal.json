@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ and let $G_n(g,zg)$ be a singular io-decomposable Riordan graph of Bell type, in the setting of Theorem Seven dot Five. Write $A_n$ for its adjacency matrix. Prove or disprove the following conjecture: every nonzero real zero eigenvector $x=(x_1,\\ldots,x_n)^T$ satisfies",
+      "id": "order_and_bell_family",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n → ∀ (g : PowerSeries ℤ),\n    PowerSeries.coeff 0 g % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Bell-type graph is proper, so $g_0\\equiv 1\\pmod 2$.",
+      "id": "properness",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n → ∀ (g : PowerSeries ℤ),\n    PowerSeries.coeff 0 g % 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "io-decomposability means that the induced graph on the odd labels is isomorphic to $G_{\\lceil n/2\\rceil}(g,zg)$ and the induced graph on the even labels has no edges. For the proper Bell-type graph, Lemma Two dot Eleven gives the equivalent generating-series criterion\n$$g_{2k+1}\\equiv g_k\\pmod 2\\quad\\text{for every }k\\ge 0.$$",
+      "id": "io_coefficient_rule",
+      "lean_fragment": "    (∀ k : ℕ, PowerSeries.coeff (2 * k + 1) g % 2 =\n      PowerSeries.coeff k g % 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has vertex labels $1,\\ldots,n$, and $g(z)=\\sum_{k\\ge 0}g_kz^k\\in\\mathbb Z[[z]]$ is an integer formal power series. Put $f(z)=zg(z)$. The real symmetric adjacency matrix is defined by $A_{ii}=0$ and, for $1\\le j<i\\le n$, by\n$$A_{ij}=A_{ji}\\in\\{0,1\\},\\qquad A_{ij}\\equiv[z^{i-2}]g(z)f(z)^{j-1}\\pmod 2.$$\nHere $[z^m]$ takes the coefficient of $z^m$, and each entry is the unique binary residue.",
+      "id": "adjacency_entries",
+      "lean_fragment": "    let A : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val < i.val then\n          ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)\n        else if i.val < j.val then\n          ((PowerSeries.coeff (j.val - 1) (g * (PowerSeries.X * g) ^ i.val) % 2 : ℤ) : ℝ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Singularity means $\\det A_n=0$. Ordering the odd labels and then the even labels in increasing order gives the off-diagonal block\n$$B=(A_{2r-1,2s})_{1\\le r\\le\\lceil n/2\\rceil,\\;1\\le s\\le\\lfloor n/2\\rfloor}.$$",
+      "id": "singularity",
+      "lean_fragment": "    A.det = 0 →\n    ∀ (x : Fin n → ℝ), x ≠ 0 → A.mulVec x = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ and let $G_n(g,zg)$ be a singular io-decomposable Riordan graph of Bell type, in the setting of Theorem Seven dot Five. Write $A_n$ for its adjacency matrix. Prove or disprove the following conjecture: every nonzero real zero eigenvector $x=(x_1,\\ldots,x_n)^T$ satisfies\n$$A_n x=0\\ \\Longrightarrow\\ x_{2r-1}=0\\quad\\text{for all }1\\le r\\le\\lceil n/2\\rceil.$$",
+      "id": "kernel_and_odd_components",
+      "lean_fragment": "    ∀ (x : Fin n → ℝ), x ≠ 0 → A.mulVec x = 0 →\n      ∀ i : Fin n, i.val % 2 = 0 → x i = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors give an equivalent formulation in Conjecture Seven dot Nine. With $B$ the odd-to-even adjacency block defined below, this formulation is\n$$\\eta(G_n)=\\eta(B).$$\nHere $\\eta$ denotes nullity.",
+      "id": "nullity_equivalence",
+      "lean_fragment": "    let A : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val < i.val then\n          ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)\n        else if i.val < j.val then\n          ((PowerSeries.coeff (j.val - 1) (g * (PowerSeries.X * g) ^ i.val) % 2 : ℤ) : ℝ)\n        else 0\n    A.det = 0 →\n    ∀ (x : Fin n → ℝ), x ≠ 0 → A.mulVec x = 0 →\n      ∀ i : Fin n, i.val % 2 = 0 → x i = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c63bbf991e73b093872cd7cf8c22e23646e5a50",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the real adjacency matrix from the integer generating series and its coefficient parities. It retains the hypotheses of properness, io-decomposability and singularity and states the vanishing of every odd-labelled coordinate of each zero eigenvector.",
+      "credit": "Gi-Sang Cheon, Ji-Hwan Jung, Sergey Kitaev and Seyed Ahmad Mojallal posed both formulations in the first arXiv version of Riordan graphs II in January 2018. Those authors proved their equivalence in Theorem Seven dot Eight.",
+      "motivation": "The conjecture asks whether the real null space of the adjacency matrix of each singular io-decomposable Bell-type Riordan graph is supported on even-labelled vertices. Equivalently, it asks whether the graph has the same nullity as the block from odd labels to even labels.",
+      "statement": "Let $n\\ge 2$ and let $G_n(g,zg)$ be a singular io-decomposable Riordan graph of Bell type, in the setting of Theorem Seven dot Five. Write $A_n$ for its adjacency matrix. Prove or disprove the following conjecture: every nonzero real zero eigenvector $x=(x_1,\\ldots,x_n)^T$ satisfies\n$$A_n x=0\\ \\Longrightarrow\\ x_{2r-1}=0\\quad\\text{for all }1\\le r\\le\\lceil n/2\\rceil.$$\n\nThe authors give an equivalent formulation in Conjecture Seven dot Nine. With $B$ the odd-to-even adjacency block defined below, this formulation is\n$$\\eta(G_n)=\\eta(B).$$\nHere $\\eta$ denotes nullity.",
+      "title": "Odd components of zero eigenvectors in io-decomposable Bell-type Riordan graphs"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题由整数形式幂级数的系数奇偶性定义实邻接矩阵，保留正规性、同构奇分解性和奇异性，并断言每个零特征向量在所有奇标号顶点上的分量均为零。",
+      "credit": "Gi-Sang Cheon、Ji-Hwan Jung、Sergey Kitaev 和 Seyed Ahmad Mojallal 在二〇一八年一月公开的《Riordan graphs II》第一版预印本中提出了这两种表述，并在定理七点八中证明了它们的等价性。",
+      "motivation": "该猜想问每个奇异的贝尔型同构奇分解 Riordan 图的实邻接矩阵零空间是否只支撑在偶标号顶点上。等价地，它问图的零度是否恰好等于从奇标号到偶标号的邻接块的零度。",
+      "statement": "设 $n\\ge 2$，$G_n(g,zg)$ 为定理七点五所讨论的奇异、io-可分解的贝尔型 Riordan 图，$A_n$ 为其邻接矩阵。证明或否证如下猜想：任意非零实零特征向量 $x=(x_1,\\ldots,x_n)^T$ 均满足\n$$A_n x=0\\ \\Longrightarrow\\ x_{2r-1}=0\\quad(1\\le r\\le\\lceil n/2\\rceil).$$\n\n原作者在猜想七点九给出了等价表述。记下文定义的奇标号到偶标号的邻接块为 $B$，则该表述为\n$$\\eta(G_n)=\\eta(B).$$\n这里 $\\eta$ 表示零度。",
+      "title": "io-可分解贝尔型 Riordan 图零特征向量的奇标号分量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083301-ADE5-CheonRiordanGraphNullityConjecture",
+  "review_scope": {
+    "boundary_cases": "The theorem scope includes order two and excludes the isolated one-vertex case. Coefficient degree zero and the last odd source index are included where applicable.",
+    "correspondence": {
+      "conclusion": "Every nonzero real kernel vector vanishes at every odd original label. This is the positive proposition that the source asks contributors to prove or disprove.",
+      "correspondence": "Lean uses zero-based vertex indices. Shifting each by one yields the source coefficient rule and identifies the even Lean indices with the odd source vertices. The odd component predicate is the form linked to nullity by Theorem 7.8.",
+      "definitions": "Definition 2.2 and Equation 2 define binary adjacency. Section 2.2 fixes the Bell pair. Definition 2.9 and Lemma 2.11 specify io-decomposability.",
+      "hypotheses": "Lean ranges over orders at least two and integer formal series with odd constant term and the io parity recursion, and assumes real adjacency determinant zero.",
+      "reviewer": "site-review-05AEvEq6oTn7MJIBo6a973-0QxI-dM624EvOZ5WljMg",
+      "scope": "Conjecture 7.7 relies on the setting of the neighboring lemma and Conjecture 7.9 explicitly imports Theorem 7.5. The review follows this common order restriction.",
+      "source_statement": "Conjectures 7.7 and 7.9, printed and PDF pages 28 and 29 of arXiv version one, state the same question in the graph class of Theorem 7.5."
+    },
+    "dependencies": "Mathlib supplies formal integer power series, matrices and real scalars. The comparison of formulations uses the source Theorem 7.8 and does not import an upstream proof.",
+    "domains": "Orders and coefficient indices are natural numbers, series coefficients are integers, and adjacency entries and eigenvector coordinates are real.",
+    "nonvacuity": "In the order-six Catalan adjacency printed on page four, columns four and six coincide. Their coordinate-vector difference is a nonzero real kernel vector.",
+    "preparer": "site-publication-1c63bbf991e73b093872cd7cf8c22e23646e5a50",
+    "reviewer": "site-review-05AEvEq6oTn7MJIBo6a973-0QxI-dM624EvOZ5WljMg",
+    "source_sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b",
+    "target_digest": "0ff5b5daad7eb2127a7c32ccf10d5d88db42287ee733bebf5176bc1a419a98d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gi-Sang Cheon",
+      "Ji-Hwan Jung",
+      "Sergey Kitaev",
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "Section Seven, Conjectures Seven dot Seven and Seven dot Nine, printed pages twenty-eight and twenty-nine, with equivalence in Theorem Seven dot Eight and the setting of Theorem Seven dot Five.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the zero eigenvector conjecture in the first arXiv version of their paper in January 2018. They proved the equivalence with the nullity of the odd-to-even adjacency block and stated the equivalent conjecture immediately afterward.",
+    "revision": "1c63bbf991e73b093872cd7cf8c22e23646e5a50",
+    "sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b"
+  },
+  "source_digest": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b",
+  "sources": {
+    "README.md": {
+      "sha256": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (g : PowerSeries ℤ),\n    PowerSeries.coeff 0 g % 2 = 1 →\n    (∀ k : ℕ, PowerSeries.coeff (2 * k + 1) g % 2 =\n      PowerSeries.coeff k g % 2) →\n    let A : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val < i.val then\n          ((PowerSeries.coeff (i.val - 1) (g * (PowerSeries.X * g) ^ j.val) % 2 : ℤ) : ℝ)\n        else if i.val < j.val then\n          ((PowerSeries.coeff (j.val - 1) (g * (PowerSeries.X * g) ^ i.val) % 2 : ℤ) : ℝ)\n        else 0\n    A.det = 0 →\n    ∀ (x : Fin n → ℝ), x ≠ 0 → A.mulVec x = 0 →\n      ∀ i : Fin n, i.val % 2 = 0 → x i = 0\n",
+    "state": "preparing",
+    "target_digest": "0ff5b5daad7eb2127a7c32ccf10d5d88db42287ee733bebf5176bc1a419a98d1"
+  },
+  "target_id": "proposition"
+}
