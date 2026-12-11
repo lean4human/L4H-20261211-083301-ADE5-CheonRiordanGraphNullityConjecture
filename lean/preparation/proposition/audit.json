@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two is included, and the excluded one-vertex graph has a zero adjacency matrix with a nonzero odd component in its kernel.",
+      "clause": "order_and_bell_family",
+      "conclusion": "Each order and each generating series carry their own universal assertion about real zero eigenvectors.",
+      "definitions": "The first series generates the graph and the second is its product with the formal variable, substituted in the matrix definition.",
+      "dependencies": "Section 2.2 fixes Bell type and Theorem 7.5 supplies the order bound for the scope shared by both conjectures.",
+      "hypotheses": "The order bound comes from Theorem 7.5, named in the manuscript and used explicitly in Conjecture 7.9.",
+      "nonvacuity": "The Catalan series supplies a proper io-decomposable example of order six with a singular adjacency matrix.",
+      "quantifiers": "The order is an arbitrary natural number at least two and the generating series is an arbitrary integer formal power series.",
+      "scope_and_credit": "Cheon, Jung, Kitaev and Mojallal authored both formulations in the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative odd constant coefficients have the same binary remainder as positive odd coefficients.",
+      "clause": "properness",
+      "conclusion": "The odd-component assertion is made only for the proper family specified by the source.",
+      "definitions": "In the Bell case the constant coefficient and the linear coefficient of the second series have the same parity.",
+      "dependencies": "Definition 2.3 characterizes a proper binary Riordan matrix through its unit diagonal in this Bell setting.",
+      "hypotheses": "The integer remainder of the constant coefficient is one, as required by properness in Definition 2.3 and Theorem 7.5.",
+      "nonvacuity": "The Catalan series has constant coefficient one and survives the remaining graph restrictions at order six.",
+      "quantifiers": "For each order and each integer series, properness is a condition on that series before considering the kernel.",
+      "scope_and_credit": "Properness is part of the source setting. The review uses the authors’ parity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero, so the first odd coefficient must have the same parity as the proper constant coefficient.",
+      "clause": "io_coefficient_rule",
+      "conclusion": "The conclusion concerns zero eigenvectors of graphs in the resulting io-decomposable Bell class.",
+      "definitions": "The odd induced graph has the same parameters on the smaller order, and the even induced graph has no edges, as in Definition 2.9.",
+      "dependencies": "Lemma 2.11 gives the coefficient criterion and Lemma 2.5 gives the zero even-even block for Bell type.",
+      "hypotheses": "The parity of coefficient two k plus one agrees with that of coefficient k, using the criterion of Lemma 2.11.",
+      "nonvacuity": "The source identifies the Catalan family as io-decomposable on page thirty-one and gives a singular order-six example.",
+      "quantifiers": "Every natural coefficient index k is quantified after the generating series is fixed.",
+      "scope_and_credit": "This uses the authors’ generating-series presentation of io-decomposability for the labelled graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first lower entry uses coefficient degree zero and power zero. Reverse indices give the same entry, and the diagonal has its own branch.",
+      "clause": "adjacency_entries",
+      "conclusion": "Each real matrix entry is the unique binary representative of the source integer coefficient, and equal indices yield zero.",
+      "definitions": "Source labels equal Lean indices plus one. The exponent and coefficient indices therefore become the Lean column index and the Lean row index minus one in the lower triangle.",
+      "dependencies": "Definition 2.2 and Equation 2 supply the coefficient indexing, and Section 2.2 supplies the Bell substitution.",
+      "hypotheses": "Under the strict lower-triangle inequality, the degree of the extracted coefficient is nonnegative. The upper triangle mirrors the same rule.",
+      "nonvacuity": "At every admitted order the rule produces a square real matrix. At order six it gives the Catalan adjacency printed on page four.",
+      "quantifiers": "The matrix is defined on all pairs of vertices after choosing the order and the generating series.",
+      "scope_and_credit": "The matrix construction comes from the source. Its shared appearance in the separate inertia formalization supplies no nullity verdict.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes the proper two-vertex graph because its real determinant is negative one.",
+      "clause": "singularity",
+      "conclusion": "The subsequent assertion applies to the zero eigenvectors of that singular adjacency matrix.",
+      "definitions": "For a square real matrix the determinant vanishes exactly when the matrix is singular.",
+      "dependencies": "Section 2.4 defines graph singularity through its adjacency matrix. Standard real linear algebra permits the determinant test.",
+      "hypotheses": "Both conjectures explicitly require the graph to be singular, and the Lean implication preserves this restriction.",
+      "nonvacuity": "The Catalan graph of order six is singular. Columns four and six in the matrix printed on page four coincide.",
+      "quantifiers": "Singularity is tested for the adjacency of each order and series satisfying the preceding assumptions.",
+      "scope_and_credit": "The determinant predicate translates the source hypothesis for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the first and final odd labels are included. The excluded zero vector would satisfy the conclusion automatically.",
+      "clause": "kernel_and_odd_components",
+      "conclusion": "Each such vector has value zero at every odd source label. The target asserts the conjecture with the same implication direction.",
+      "definitions": "The source zero eigenvalue equation is matrix-vector multiplication equal to zero. An even Lean index represents an odd source label.",
+      "dependencies": "The eigenvector and its odd and even parts are introduced immediately before Lemma 7.6. Conjecture 7.7 asserts vanishing of the odd part.",
+      "hypotheses": "The input vector is real and nonzero and is in the kernel of the adjacency under the preceding graph assumptions.",
+      "nonvacuity": "At order six the difference of the fourth and sixth coordinate vectors is a nonzero kernel vector in the printed Catalan example.",
+      "quantifiers": "The statement universally tests every nonzero real vector and every vertex with an odd source label.",
+      "scope_and_credit": "This is the zero-eigenvector formulation of the original authors’ conjecture in the shared Theorem 7.5 scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block has as many columns as even labels and as many rows as odd labels, so the comparison also covers odd orders and rectangular blocks.",
+      "clause": "nullity_equivalence",
+      "conclusion": "Equality of the two finite dimensions says that this embedded subspace exhausts the full kernel, which is the Lean odd-component assertion.",
+      "definitions": "Rows of the block represent odd labels and columns represent even labels. Nullity is the real dimension of the right kernel.",
+      "dependencies": "Theorem 7.8 supplies the equivalence and the sentence before Conjecture 7.9 explicitly introduces the alternative form.",
+      "hypotheses": "After reordering vertices, the even-even block is zero. Therefore each vector in the block kernel embeds in the full kernel with all odd entries zero.",
+      "nonvacuity": "A singular adjacency has positive nullity. The Catalan example witnesses that the singular part of the conjecture has actual instances.",
+      "quantifiers": "The equality is considered for each fixed admissible graph and corresponds to vanishing of the odd component of every vector in its kernel.",
+      "scope_and_credit": "The four source authors proved the equivalence and proposed the two formulations. One Lean target states the shared conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e299666b1fe830ec00c0edddfbae81f39c792ddb9d4a904c8e95bb462cb201c1",
+  "repository": "lean4human/L4H-20261211-083301-ADE5-CheonRiordanGraphNullityConjecture",
+  "reviewer_operation": "site-review-05AEvEq6oTn7MJIBo6a973-0QxI-dM624EvOZ5WljMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target covers every order and generating series in the setting of Theorem 7.5 used explicitly by Conjecture 7.9. It retains the binary Bell adjacency, properness, the author-stated series criterion for io-decomposability, and singularity. It asserts the universal zero-eigenvector condition of Conjecture 7.7 with the source labels recovered by shifting Lean indices by one. Theorem 7.8 proved that the block nullity formulation is equivalent on this same domain and the authors introduce it as a different version of one conjecture. These formulations are attributable to the four named authors in the first arXiv version. Problem 6.11 on the signs of adjacency eigenvalues has a distinct statement and a separate permanent record.",
+  "source_digest": "05bfbda4611b6c597b5724d729e1ab960b12d855793d7648ee21188cd7692d1b",
+  "target_id": "proposition"
+}
